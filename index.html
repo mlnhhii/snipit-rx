@@ -13,9 +13,11 @@
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
     body {
-      background-color: #F4F7FB;
+      background-color: #F2F6FC;
       color: #0F172A;
       margin: 0;
       padding: 0;
@@ -23,33 +25,33 @@
     }
     .hidden { display: none !important; }
     .fade-in {
-      animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    /* 디지털 처방 영수증 톱니 절취선 */
-    .receipt-edge-top {
+    /* 클린 약봉투 톱니 절취선 */
+    .bag-edge-top {
       background: linear-gradient(135deg, transparent 50%, #FFFFFF 50%),
                   linear-gradient(225deg, transparent 50%, #FFFFFF 50%);
       background-position: bottom left, bottom left;
-      background-size: 14px 14px;
+      background-size: 12px 12px;
       background-repeat: repeat-x;
-      height: 10px;
+      height: 8px;
       width: 100%;
     }
-    .receipt-edge-bottom {
+    .bag-edge-bottom {
       background: linear-gradient(45deg, transparent 50%, #FFFFFF 50%),
                   linear-gradient(315deg, transparent 50%, #FFFFFF 50%);
       background-position: top left, top left;
-      background-size: 14px 14px;
+      background-size: 12px 12px;
       background-repeat: repeat-x;
-      height: 10px;
+      height: 8px;
       width: 100%;
     }
     .option-btn {
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
     }
     .option-btn:hover {
       border-color: #3B66F5;
@@ -67,84 +69,79 @@
     }
   </style>
 </head>
-<body class="flex flex-col items-center justify-center py-6 px-4 sm:py-10">
+<body class="flex flex-col items-center justify-center py-5 px-3.5 sm:py-9">
 
-  <main class="w-full max-w-[460px] mx-auto">
+  <!-- 모바일·PC 동일한 비율과 줄바꿈 고정을 위한 380px 컨테이너 -->
+  <main class="w-full max-w-[380px] mx-auto">
 
-    <!-- 1. 인트로 화면 -->
-    <section id="screen-intro" class="fade-in bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
-      <div class="flex items-center justify-between mb-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF3FF] text-[#3B66F5] text-xs font-bold tracking-tight">
+    <!-- 1. 인트로 화면 (글자 최소화 다이어트 버전) -->
+    <section id="screen-intro" class="fade-in bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6">
+      <div class="flex items-center justify-between mb-5">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EEF3FF] text-[#3B66F5] text-[11px] font-bold">
           <span class="w-1.5 h-1.5 rounded-full bg-[#3B66F5]"></span>
           SNIPIT RX CLINIC
         </div>
-        <span class="text-xs font-medium text-slate-400">마케터 업무 피로도 클리닉</span>
+        <span class="text-[11px] font-medium text-slate-400">30초 마케터 문진</span>
       </div>
 
-      <h1 class="text-[24px] sm:text-[27px] font-extrabold text-slate-900 leading-[1.35] tracking-tight mb-3">
+      <h1 class="text-[23px] font-extrabold text-slate-900 leading-[1.35] tracking-tight mb-2.5">
         지금 내 마케터 병명과<br />
-        <span class="text-[#3B66F5]">레퍼런스 처방전</span> 발급받기
+        <span class="text-[#3B66F5]">레퍼런스 처방전</span> 받기
       </h1>
 
-      <p class="text-[14px] text-slate-500 leading-relaxed mb-6">
-        30초 밸런스 게임 문진으로 업무 스트레스 지수(PT)를 진단하고,<br />
-        지금 당장 야근을 줄여줄 스니핏 핵심 기능을 처방해 드립니다.
+      <p class="text-[13px] text-slate-500 leading-relaxed mb-5">
+        30초 밸런스 게임으로 업무 피로도를 진단하고<br />
+        나에게 딱 맞는 긴급 처방전을 받아보세요.
       </p>
 
-      <!-- 미리보기 요약 박스 -->
-      <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-2xl p-4 mb-6">
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-3 pb-2.5 border-b border-dashed border-slate-200">
-          <span>📋 SNIPIT 디지털 처방 영수증 미리보기</span>
-          <span class="font-mono text-[#3B66F5]">RX-2026</span>
+      <!-- 간결한 3단 키워드 요약 뱃지 (기능 소구 제거) -->
+      <div class="grid grid-cols-3 gap-2 mb-5">
+        <div class="bg-[#F8FAFC] border border-slate-200/70 rounded-xl py-2.5 px-2 text-center">
+          <div class="text-base mb-0.5">🩺</div>
+          <div class="text-[11px] font-bold text-slate-700">업무 병명</div>
         </div>
-        <ul class="space-y-2 text-[13px] text-slate-700">
-          <li class="flex items-center gap-2.5">
-            <span class="text-[11px] font-bold text-[#3B66F5] bg-[#EEF3FF] px-1.5 py-0.5 rounded">01</span>
-            <span>나의 핵심 업무 병명과 스트레스 지수(PT) 진단</span>
-          </li>
-          <li class="flex items-center gap-2.5">
-            <span class="text-[11px] font-bold text-[#3B66F5] bg-[#EEF3FF] px-1.5 py-0.5 rounded">02</span>
-            <span>실무 팩폭 행동 요법 및 금기 사항 복약 가이드</span>
-          </li>
-          <li class="flex items-center gap-2.5">
-            <span class="text-[11px] font-bold text-[#3B66F5] bg-[#EEF3FF] px-1.5 py-0.5 rounded">03</span>
-            <span>내 증상에 1:1 매칭된 스니핏 특효 기능 연결</span>
-          </li>
-        </ul>
+        <div class="bg-[#F8FAFC] border border-slate-200/70 rounded-xl py-2.5 px-2 text-center">
+          <div class="text-base mb-0.5">📊</div>
+          <div class="text-[11px] font-bold text-slate-700">야근 피로도</div>
+        </div>
+        <div class="bg-[#F8FAFC] border border-slate-200/70 rounded-xl py-2.5 px-2 text-center">
+          <div class="text-base mb-0.5">💊</div>
+          <div class="text-[11px] font-bold text-slate-700">긴급 처방전</div>
+        </div>
       </div>
 
       <!-- 닉네임 입력 -->
-      <div class="mb-5">
-        <label for="user-nickname" class="block text-xs font-bold text-slate-700 mb-1.5">
-          🏷️ 환자(마케터) 닉네임 <span class="font-normal text-slate-400">(미입력 시 '익명의 마케터'로 발급)</span>
+      <div class="mb-4">
+        <label for="user-nickname" class="block text-[11.5px] font-bold text-slate-700 mb-1.5">
+          🏷️ 환자 닉네임 <span class="font-normal text-slate-400">(미입력 시 '익명의 마케터')</span>
         </label>
         <input
           type="text"
           id="user-nickname"
           maxlength="12"
           placeholder="예: 야근요정, 퍼포먼스장인"
-          class="w-full px-4 py-3 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#3B66F5] focus:ring-2 focus:ring-[#3B66F5]/15 transition placeholder:text-slate-300"
+          class="w-full px-3.5 py-2.5 text-[13px] bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#3B66F5] focus:ring-2 focus:ring-[#3B66F5]/15 transition placeholder:text-slate-300"
         />
       </div>
 
       <button
         id="btn-start"
         type="button"
-        class="w-full py-4 bg-[#3B66F5] hover:bg-[#2F56DB] active:scale-[0.99] text-white font-bold text-[15px] rounded-xl shadow-sm transition cursor-pointer"
+        class="w-full py-3.5 bg-[#3B66F5] hover:bg-[#2F56DB] active:scale-[0.99] text-white font-bold text-[14.5px] rounded-xl shadow-sm transition cursor-pointer"
       >
-        30초 만에 내 증상 진단하기 →
+        지금 증상 진단하기 →
       </button>
 
-      <p class="text-center text-xs text-slate-400 mt-4">
-        현재까지 <strong class="text-slate-600 font-semibold">4,820명</strong>의 마케터가 처방전을 발급받았습니다
+      <p class="text-center text-[11px] text-slate-400 mt-3.5">
+        현재까지 <strong class="text-slate-600 font-semibold">4,820명</strong>이 처방전을 발급받았습니다
       </p>
     </section>
 
     <!-- 2. 문진 화면 -->
-    <section id="screen-quiz" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
+    <section id="screen-quiz" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
       <!-- 상단 진행바 -->
-      <div class="mb-6">
-        <div class="flex items-center justify-between text-xs font-semibold mb-2">
+      <div class="mb-5">
+        <div class="flex items-center justify-between text-[11.5px] font-semibold mb-1.5">
           <span class="text-[#3B66F5]" id="quiz-step-label">문진 1 / 8</span>
           <span class="text-slate-400" id="quiz-percent-label">13%</span>
         </div>
@@ -155,42 +152,42 @@
 
       <!-- 질문 영역 -->
       <div id="quiz-body">
-        <span id="quiz-category" class="inline-block text-xs font-bold text-[#3B66F5] bg-[#EEF3FF] px-2.5 py-1 rounded-md mb-3">
-          Q1. 환자 분류
+        <span id="quiz-category" class="inline-block text-[11px] font-bold text-[#3B66F5] bg-[#EEF3FF] px-2.5 py-0.5 rounded-md mb-2.5">
+          Q1. 핵심 병목 진단
         </span>
-        <h2 id="quiz-question" class="text-[20px] sm:text-[22px] font-extrabold text-slate-900 leading-snug tracking-tight mb-2">
+        <h2 id="quiz-question" class="text-[19px] font-extrabold text-slate-900 leading-[1.38] tracking-tight mb-1.5">
           질문 텍스트
         </h2>
-        <p id="quiz-sub" class="text-xs text-slate-400 mb-5">
+        <p id="quiz-sub" class="text-[12px] text-slate-400 mb-4 leading-snug">
           부가 설명
         </p>
 
         <!-- 선택지 컨테이너 -->
-        <div id="quiz-options" class="space-y-2.5"></div>
+        <div id="quiz-options" class="space-y-2"></div>
 
-        <!-- Q1 전용 주관식 입력 영역 (선택지 클릭 후에도 작성 가능하도록 유지) -->
-        <div id="q1-custom-box" class="hidden mt-4 pt-4 border-t border-dashed border-slate-200">
-          <label for="q1-custom-input" class="block text-xs font-bold text-slate-700 mb-1.5">
-            ✍️ [선택] 지금 내 상황 한 줄 추가하기 <span class="font-normal text-slate-400">(처방전 상단에 함께 출력됩니다)</span>
+        <!-- Q1 전용 주관식 입력 영역 -->
+        <div id="q1-custom-box" class="hidden mt-3.5 pt-3.5 border-t border-dashed border-slate-200">
+          <label for="q1-custom-input" class="block text-[11.5px] font-bold text-slate-700 mb-1.5">
+            ✍️ [선택] 지금 내 상황 한 줄 추가하기
           </label>
           <input
             type="text"
             id="q1-custom-input"
-            maxlength="36"
+            maxlength="34"
             placeholder="예: 내일 오전 보고인데 컨셉이 안 잡혀요"
-            class="w-full px-3.5 py-2.5 text-[13px] bg-[#F8FAFC] border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#3B66F5] transition placeholder:text-slate-300"
+            class="w-full px-3 py-2 text-[12.5px] bg-[#F8FAFC] border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#3B66F5] transition placeholder:text-slate-300"
           />
         </div>
       </div>
 
       <!-- 하단 네비게이션 -->
-      <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-slate-100">
+      <div class="flex items-center justify-between gap-2.5 mt-5 pt-3.5 border-t border-slate-100">
         <button
           id="btn-prev"
           type="button"
-          class="px-3.5 py-2.5 text-xs font-semibold text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200/70 rounded-xl transition cursor-pointer"
+          class="px-3 py-2 text-[11.5px] font-semibold text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200/70 rounded-xl transition cursor-pointer shrink-0"
         >
-          ← 이전 문항
+          ← 이전
         </button>
 
         <!-- Q1 전용 다음 버튼 -->
@@ -198,153 +195,218 @@
           id="btn-q1-next"
           type="button"
           disabled
-          class="hidden flex-1 py-2.5 px-4 text-xs font-bold rounded-xl transition bg-slate-200 text-slate-400 cursor-not-allowed"
+          class="hidden flex-1 py-2.5 px-3 text-[12px] font-bold rounded-xl transition bg-slate-200 text-slate-400 cursor-not-allowed"
         >
           선택 완료 · 다음 문항 →
         </button>
 
         <span id="auto-next-hint" class="text-[11px] text-slate-400">
-          선택 시 다음 문항으로 자동 이동합니다
+          선택 시 다음 문항으로 이동합니다
         </span>
       </div>
     </section>
 
     <!-- 3. 로딩 화면 -->
-    <section id="screen-loading" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200/80 p-8 sm:p-10 text-center">
-      <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-[#EEF3FF] flex items-center justify-center text-2xl animate-bounce">
+    <section id="screen-loading" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200/80 p-8 text-center">
+      <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-[#EEF3FF] flex items-center justify-center text-xl animate-bounce">
         💊
       </div>
-      <h2 class="text-lg font-extrabold text-slate-900 mb-2">
-        환자분의 업무 스트레스 지수를 분석 중입니다...
+      <h2 class="text-[17px] font-extrabold text-slate-900 mb-1.5">
+        업무 스트레스 지수를 분석 중입니다...
       </h2>
-      <p class="text-xs text-slate-500 mb-6">
-        스니핏 데이터베이스에서 최적의 처방약을 조제하고 있어요
+      <p class="text-[12px] text-slate-500 mb-5">
+        맞춤 레퍼런스 처방약을 조제하고 있어요
       </p>
-      <div class="w-full max-w-[240px] mx-auto h-1.5 bg-slate-100 rounded-full overflow-hidden">
+      <div class="w-full max-w-[200px] mx-auto h-1.5 bg-slate-100 rounded-full overflow-hidden">
         <div id="loading-bar" class="h-full bg-[#3B66F5] rounded-full transition-all duration-1000" style="width: 15%"></div>
       </div>
     </section>
 
-    <!-- 4. 최종 디지털 처방전 결과 화면 -->
+    <!-- 4. 최종 결과 화면 (스니핏 클린 약국 조제약 봉투 컨셉) -->
     <section id="screen-result" class="hidden fade-in">
-      <!-- 캡처 대상 처방 영수증 카드 -->
+      <!-- 캡처 대상 조제약 봉투 카드 -->
       <div id="prescription-capture-area" class="bg-transparent">
-        <div class="receipt-edge-top"></div>
-        <div class="bg-white px-6 py-6 sm:px-7 sm:py-7 shadow-sm border-x border-slate-200/70">
+        <div class="bag-edge-top"></div>
+        <div class="bg-white px-5 py-5 shadow-sm border-x border-slate-200/80">
 
-          <!-- 처방전 헤더 -->
-          <div class="flex items-start justify-between pb-4 border-b-2 border-slate-900">
-            <div>
-              <div class="flex items-center gap-1.5 mb-1">
-                <span class="px-1.5 py-0.5 bg-slate-900 text-white text-[10px] font-extrabold tracking-wider rounded">Rx</span>
-                <span class="text-xs font-extrabold text-[#3B66F5] tracking-tight">SNIPIT RX CLINIC</span>
+          <!-- 약봉투 최상단 약국 헤더 & 십자가 마크 & 빨간 직인 -->
+          <div class="flex items-center justify-between pb-3.5 border-b-2 border-[#3B66F5]">
+            <div class="flex items-center gap-2.5">
+              <!-- 약국 십자가 배지 -->
+              <div id="rx-cross-box" class="w-9 h-9 rounded-xl bg-[#3B66F5] flex items-center justify-center text-white font-black text-lg shrink-0">
+                ✚
               </div>
-              <h2 class="text-[17px] font-extrabold text-slate-900 tracking-tight">마케터 전용 디지털 레퍼런스 처방전</h2>
+              <div>
+                <div class="text-[10px] font-extrabold text-[#3B66F5] tracking-wider leading-tight">SNIPIT RX PHARMACY</div>
+                <div class="text-[17px] font-black text-slate-900 tracking-tight leading-tight">조제약봉투</div>
+              </div>
             </div>
+
             <div class="text-right">
-              <div class="text-[11px] font-mono text-slate-400" id="rx-number">NO. 2026-842</div>
-              <div class="text-[11px] font-semibold text-slate-500 mt-0.5" id="rx-date">2026.12.03 조제</div>
+              <!-- 약사 조제확인 빨간 직인 -->
+              <div id="rx-stamp-box" class="inline-block border-2 border-red-500/80 text-red-500 text-[10px] font-black px-1.5 py-0.5 rounded transform -rotate-3 mb-1">
+                조제확인
+              </div>
+              <div class="text-[10px] font-mono text-slate-400" id="rx-date">2026.12.03 조제</div>
             </div>
           </div>
 
-          <!-- 환자 정보 및 호소 증상 -->
-          <div class="py-3.5 border-b border-dashed border-slate-200 text-xs space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-slate-400 font-medium">환자 성명</span>
-              <span class="font-bold text-slate-900"><span id="rx-patient-name">익명의 마케터</span> 님</span>
+          <!-- 약봉투 환자 & 복용시간 격자 표 -->
+          <div class="mt-3.5 border border-slate-200 rounded-xl overflow-hidden text-[11.5px]">
+            <div class="grid grid-cols-12 border-b border-slate-200">
+              <div class="col-span-4 bg-[#F8FAFC] px-2.5 py-2 font-bold text-slate-500 border-r border-slate-200 flex items-center">
+                환자 성명
+              </div>
+              <div class="col-span-8 px-3 py-2 font-extrabold text-slate-900 flex items-center justify-between">
+                <span><span id="rx-patient-name">익명의 마케터</span> 님</span>
+                <span id="rx-pt-badge" class="text-[10.5px] font-extrabold text-[#3B66F5] bg-[#EEF3FF] px-2 py-0.5 rounded">
+                  피로도 <span id="rx-pt-score">84 PT</span>
+                </span>
+              </div>
             </div>
-            <div class="flex items-start justify-between gap-4">
-              <span class="text-slate-400 font-medium shrink-0">호소 증상</span>
-              <span class="font-semibold text-slate-700 text-right leading-snug" id="rx-symptom-quote">"백지 앞 초기 아이디어 및 컨셉 기획 단계에서 병목 발생"</span>
+
+            <div class="grid grid-cols-12 border-b border-slate-200">
+              <div class="col-span-4 bg-[#F8FAFC] px-2.5 py-2 font-bold text-slate-500 border-r border-slate-200 flex items-center">
+                호소 증상
+              </div>
+              <div class="col-span-8 px-3 py-2 font-semibold text-slate-700 leading-snug" id="rx-symptom-quote">
+                "백지 앞 초기 아이디어 및 컨셉 기획 단계에서 병목 발생"
+              </div>
             </div>
-            <div class="flex items-center justify-between pt-1">
-              <span class="text-slate-400 font-medium">복약 시간</span>
-              <div class="flex items-center gap-2 text-[11px] font-semibold text-slate-700">
-                <span>☑ 아침 출근 후</span>
-                <span>☑ 점심 직후</span>
+
+            <div class="grid grid-cols-12">
+              <div class="col-span-4 bg-[#F8FAFC] px-2.5 py-2 font-bold text-slate-500 border-r border-slate-200 flex items-center">
+                복용 시간
+              </div>
+              <div class="col-span-8 px-2.5 py-2 font-bold text-slate-700 flex items-center justify-between text-[10.5px]">
+                <span>☑ 아침</span>
+                <span>☑ 점심</span>
+                <span>☑ 저녁</span>
                 <span class="text-[#3B66F5]">☑ 기획 전 5분</span>
               </div>
             </div>
           </div>
 
-          <!-- 핵심 진단명 및 스트레스 PT -->
-          <div class="my-5 bg-[#F4F7FF] border border-[#DCE6FF] rounded-2xl p-4 sm:p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-bold text-[#3B66F5] bg-white px-2.5 py-0.5 rounded-full border border-[#DCE6FF]">
+          <!-- 핵심 진단명 박스 -->
+          <div class="mt-3.5 bg-[#F4F7FF] border border-[#DCE6FF] rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <span id="rx-diag-badge" class="text-[10.5px] font-bold text-[#3B66F5] bg-white px-2 py-0.5 rounded-full border border-[#DCE6FF]">
                 최종 임상 진단명
               </span>
-              <div class="text-right">
-                <span class="text-[11px] text-slate-500 font-medium">업무 피로도</span>
-                <span class="ml-1 text-sm font-extrabold text-[#3B66F5]" id="rx-pt-score">84 PT</span>
-              </div>
+              <span class="text-[10.5px] font-bold text-slate-400">1일 1회 복용 권장</span>
             </div>
 
-            <div class="flex items-center gap-2.5 mb-2">
-              <span id="rx-emoji" class="text-2xl">💡</span>
-              <h3 id="rx-title" class="text-[20px] sm:text-[22px] font-extrabold text-slate-900 tracking-tight leading-snug">
-                백지 공포증 및 아이디어 고갈 증후군
+            <div class="flex items-start gap-2 mb-2">
+              <span id="rx-emoji" class="text-xl mt-0.5 shrink-0">💡</span>
+              <h3 id="rx-title" class="text-[17.5px] font-extrabold text-slate-900 tracking-tight leading-[1.32]">
+                백지 공포증 및<br />아이디어 고갈 증후군
               </h3>
             </div>
 
-            <p id="rx-desc" class="text-[13px] text-slate-600 leading-relaxed">
-              빈 화면만 1시간째 노려보며 '뭔가 새로운 거 없나' 중얼거리는 상태입니다. 맨땅에 헤딩하는 기획 방식은 뇌 과부하와 야근만 부릅니다.
+            <p id="rx-desc" class="text-[12px] text-slate-600 leading-[1.55]">
+              빈 화면만 1시간째 노려보며 고민하는 상태입니다.<br />
+              맨땅에 헤딩하는 기획은 뇌 과부하와 야근만 부릅니다.
             </p>
           </div>
 
-          <!-- 복약 지도 2단 박스 -->
-          <div class="grid grid-cols-1 gap-2.5 mb-5">
-            <div class="bg-[#F8FAFC] border border-slate-200/70 rounded-xl p-3.5">
-              <div class="text-[11px] font-bold text-slate-800 mb-1">✅ 권장 행동 요법 (용법 및 용량)</div>
-              <p id="rx-dosage" class="text-xs text-slate-600 leading-relaxed">
-                무에서 유를 창조하려 하지 말고, 검증된 고효율 소재 3개만 먼저 수집해 구조를 변형하세요.
+          <!-- 복약 지도 & 주의 사항 -->
+          <div class="mt-3 space-y-2">
+            <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-3">
+              <div class="text-[11px] font-extrabold text-slate-800 mb-1">✅ 권장 복약 지도 (용법 및 용량)</div>
+              <p id="rx-dosage" class="text-[11.5px] text-slate-600 leading-[1.5]">
+                무에서 유를 창조하려 하지 말고,<br />
+                검증된 고효율 소재 3개만 먼저 수집해 변형하세요.
               </p>
             </div>
-            <div class="bg-[#FFF8F8] border border-red-100 rounded-xl p-3.5">
-              <div class="text-[11px] font-bold text-red-600 mb-1">🚫 복약 중 금기 사항</div>
-              <p id="rx-warning" class="text-xs text-slate-600 leading-relaxed">
-                막막하다는 이유로 유튜브 쇼츠나 인스타 릴스를 목적 없이 1시간 이상 스크롤하는 행위 절대 금지.
+            <div class="bg-[#FFF8F8] border border-red-100 rounded-xl p-3">
+              <div class="text-[11px] font-extrabold text-red-600 mb-1">🚫 복약 중 주의 및 금기 사항</div>
+              <p id="rx-warning" class="text-[11.5px] text-slate-600 leading-[1.5]">
+                막막하다는 이유로 인스타나 쇼츠를<br />
+                목적 없이 1시간 이상 스크롤하는 행위 절대 금지.
               </p>
             </div>
           </div>
 
-          <!-- 처방 약품 (스니핏 매칭 기능) -->
-          <div class="border-t border-dashed border-slate-200 pt-4">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">PRESCRIBED SOLUTION</span>
-              <span class="text-[11px] font-bold text-[#3B66F5]" id="rx-pill-tag">특효 처방전 1일 1회</span>
+          <!-- 처방 솔루션 안내 카드 (버튼 오인 방지를 위한 점선 테두리 카드) -->
+          <div class="mt-3.5 border-[1.5px] border-dashed border-[#93B4FF] bg-[#F7FAFF] rounded-2xl p-3.5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[10px] font-extrabold text-[#3B66F5] tracking-wider uppercase">PRESCRIBED SOLUTION</span>
+              <span id="rx-done-badge" class="text-[10px] font-bold text-[#3B66F5] bg-white px-2 py-0.5 rounded border border-[#DCE6FF]">
+                처방완료
+              </span>
             </div>
-            <div class="flex items-center justify-between bg-slate-900 text-white rounded-xl px-4 py-3">
-              <div>
-                <div class="text-[11px] text-slate-400">증상 맞춤 추천 솔루션</div>
-                <div class="text-sm font-extrabold" id="rx-solution-name">스니핏 레퍼런스 탐색 (Search)</div>
+            <div class="flex items-center gap-2.5">
+              <div id="rx-pill-icon-box" class="w-8 h-8 rounded-lg bg-white border border-[#DCE6FF] flex items-center justify-center text-base shrink-0">
+                💊
               </div>
-              <span class="text-xs font-mono bg-white/10 px-2.5 py-1 rounded-lg text-[#93B4FF]">SNIPIT</span>
+              <div>
+                <div class="text-[10.5px] text-slate-500 font-medium">증상 맞춤 추천 기능</div>
+                <div class="text-[13.5px] font-extrabold text-slate-900" id="rx-solution-name">스니핏 레퍼런스 탐색 (Search)</div>
+              </div>
             </div>
           </div>
 
-          <!-- 영수증 하단 바코드 및 조제약사 -->
-          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-            <div>
-              <div>조제약사 : <strong class="text-slate-600">SNIPIT AI CLINIC</strong></div>
-              <div class="text-[10px] mt-0.5">본 처방전은 마케터의 칼퇴를 응원합니다</div>
+          <!-- 약봉투 하단 조제약사 및 리얼 바코드 영역 -->
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between text-[11px] text-slate-500 mb-3">
+              <span>조제약사 : <strong class="text-slate-800">SNIPIT AI 약국</strong></span>
+              <span class="font-semibold text-[#3B66F5]">마케터 칼퇴 처방전</span>
             </div>
-            <div class="text-right font-mono tracking-[0.2em] text-slate-300 text-xs select-none">
-              ||||| || |||| |||
+
+            <!-- 선명한 바코드 및 접수번호 박스 -->
+            <div class="bg-[#F8FAFC] border border-slate-200/70 rounded-xl py-2.5 px-4 flex flex-col items-center justify-center">
+              <svg class="w-48 h-7 text-slate-800 mb-1" viewBox="0 0 200 32" fill="currentColor" aria-hidden="true">
+                <rect x="4" y="0" width="3" height="32" />
+                <rect x="10" y="0" width="1.5" height="32" />
+                <rect x="15" y="0" width="4" height="32" />
+                <rect x="23" y="0" width="2" height="32" />
+                <rect x="28" y="0" width="1.5" height="32" />
+                <rect x="34" y="0" width="3.5" height="32" />
+                <rect x="41" y="0" width="2" height="32" />
+                <rect x="47" y="0" width="1.5" height="32" />
+                <rect x="52" y="0" width="4" height="32" />
+                <rect x="60" y="0" width="2" height="32" />
+                <rect x="65" y="0" width="3" height="32" />
+                <rect x="72" y="0" width="1.5" height="32" />
+                <rect x="77" y="0" width="2.5" height="32" />
+                <rect x="84" y="0" width="4" height="32" />
+                <rect x="92" y="0" width="1.5" height="32" />
+                <rect x="97" y="0" width="3" height="32" />
+                <rect x="104" y="0" width="2" height="32" />
+                <rect x="110" y="0" width="1.5" height="32" />
+                <rect x="115" y="0" width="4" height="32" />
+                <rect x="123" y="0" width="2" height="32" />
+                <rect x="128" y="0" width="3.5" height="32" />
+                <rect x="135" y="0" width="1.5" height="32" />
+                <rect x="140" y="0" width="2.5" height="32" />
+                <rect x="146" y="0" width="3" height="32" />
+                <rect x="153" y="0" width="1.5" height="32" />
+                <rect x="158" y="0" width="4" height="32" />
+                <rect x="166" y="0" width="2" height="32" />
+                <rect x="171" y="0" width="3" height="32" />
+                <rect x="178" y="0" width="1.5" height="32" />
+                <rect x="183" y="0" width="3.5" height="32" />
+                <rect x="190" y="0" width="2" height="32" />
+                <rect x="194" y="0" width="2" height="32" />
+              </svg>
+              <div id="rx-number" class="text-[11.5px] font-mono font-bold tracking-[0.18em] text-slate-600">
+                NO. 2026-842
+              </div>
             </div>
           </div>
 
         </div>
-        <div class="receipt-edge-bottom"></div>
+        <div class="bag-edge-bottom"></div>
       </div>
 
-      <!-- 하단 액션 버튼 영역 (캡처 제외) -->
-      <div class="mt-5 space-y-2.5">
-        <!-- 메인 CTA: 비로그인 이탈 방지를 위한 스니핏 공식 소개 페이지 -->
+      <!-- 하단 실제 액션 버튼 영역 (캡처 제외) -->
+      <div class="mt-4 space-y-2">
+        <!-- 메인 CTA: 스니핏 서비스 둘러보기 -->
         <a
           href="https://snipit.im/"
           target="_blank"
           rel="noopener noreferrer"
-          class="block w-full py-4 bg-[#3B66F5] hover:bg-[#2F56DB] active:scale-[0.99] text-white text-center font-bold text-[15px] rounded-2xl shadow-sm transition"
+          class="block w-full py-3.5 bg-[#3B66F5] hover:bg-[#2F56DB] active:scale-[0.99] text-white text-center font-bold text-[14px] rounded-2xl shadow-sm transition"
         >
           스니핏 둘러보고 내 처방약 확인하기 →
         </a>
@@ -355,46 +417,58 @@
           href="https://reference.snipit.im/search"
           target="_blank"
           rel="noopener noreferrer"
-          class="block w-full py-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-center font-semibold text-xs rounded-xl transition"
+          class="block w-full py-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-center font-semibold text-[11.5px] rounded-xl transition"
         >
-          이미 스니핏 회원이신가요? <span class="text-[#3B66F5] underline ml-1" id="direct-feature-label">추천 기능 바로 실행하기 →</span>
+          이미 스니핏 회원이신가요? <span class="text-[#3B66F5] underline ml-1" id="direct-feature-label">추천 기능 바로가기 →</span>
         </a>
 
+        <!-- 친구 공유하기 버튼 -->
+        <button
+          id="btn-share-friend"
+          type="button"
+          class="w-full py-3 bg-[#EEF3FF] hover:bg-[#E0E9FF] border border-[#C7D7FE] text-[#2851DB] font-extrabold text-[12.5px] rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5"
+        >
+          <span>💌</span> 친구에게 내 병명 공유하고 테스트 추천하기
+        </button>
+
         <!-- 유틸리티 버튼 2종 -->
-        <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <div class="grid grid-cols-2 gap-2 pt-0.5">
           <button
             id="btn-save-img"
             type="button"
-            class="py-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5"
+            class="py-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-[11.5px] rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5"
           >
-            <span>📥</span> 처방전 이미지 저장
+            <span>📥</span> 이미지 저장
           </button>
           <button
             id="btn-retry"
             type="button"
-            class="py-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5"
+            class="py-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-[11.5px] rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5"
           >
             <span>🔄</span> 다시 진단하기
           </button>
         </div>
       </div>
 
-      <!-- 저장 안내 토스트 / 대체 이미지 모달 -->
-      <div id="toast-msg" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg z-50 text-center max-w-[90vw]">
+      <!-- 토스트 알림 -->
+      <div id="toast-msg" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white text-[12px] font-medium px-4 py-3 rounded-xl shadow-lg z-50 text-center max-w-[340px] leading-snug">
         메시지
       </div>
 
-      <div id="img-fallback-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 text-center shadow-xl">
-          <div class="text-sm font-extrabold text-slate-900 mb-1">처방전 이미지가 생성되었습니다</div>
-          <p class="text-xs text-slate-500 mb-3">현재 환경에서는 자동 다운로드가 제한되어 있습니다.<br />아래 이미지를 <strong>길게 누르거나 우클릭하여 저장</strong>해 주세요!</p>
-          <div class="max-h-[55vh] overflow-y-auto border border-slate-200 rounded-xl mb-4 bg-slate-50 p-2">
-            <img id="generated-rx-img" src="" alt="처방전 이미지" class="w-full h-auto rounded-lg" />
+      <!-- 이미지 저장 대체 모달 (iframe/인앱 브라우저용) -->
+      <div id="img-fallback-modal" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-[360px] w-full p-4 text-center shadow-xl">
+          <div class="text-[13.5px] font-extrabold text-slate-900 mb-1">조제약 봉투 이미지가 준비되었습니다</div>
+          <p class="text-[11.5px] text-slate-500 mb-3 leading-snug">
+            아래 이미지를 <strong>길게 누르거나 우클릭하여 저장</strong>해 주세요!
+          </p>
+          <div class="max-h-[60vh] overflow-y-auto border border-slate-200 rounded-xl mb-3 bg-[#F2F6FC] p-2">
+            <img id="generated-rx-img" src="" alt="조제약 봉투 이미지" class="w-full h-auto rounded-lg" />
           </div>
           <button
             id="btn-close-modal"
             type="button"
-            class="w-full py-2.5 bg-slate-900 text-white text-xs font-bold rounded-xl cursor-pointer"
+            class="w-full py-2.5 bg-slate-900 text-white text-[12px] font-bold rounded-xl cursor-pointer"
           >
             닫기
           </button>
@@ -406,35 +480,36 @@
   </main>
 
   <script>
-    // 1. 문진 데이터 (가운뎃점 최소화 및 이모지 적용)
+    // 1. 문진 데이터
+    // Q1: 핵심 병목 단계 선택 + 한 줄 추가 / Q2~Q4: 가벼운 일상 공감 / Q5~Q8: 실무 습관 및 성과·보고
     const QUESTIONS = [
       {
         id: 1,
-        category: "Q1. 환자 분류",
-        question: "😮‍💨 지금 가장 숨이 턱 막히는 업무 단계는?",
-        sub: "해당하는 단계를 선택하고, 필요하면 아래에 내 상황을 한 줄로 적어주세요.",
+        category: "Q1. 핵심 병목 진단",
+        question: "😮‍💨 지금 가장 숨이 턱 막히는<br />업무 단계는 무엇인가요?",
+        sub: "단계를 선택하고 아래에 한 줄 상황을 적을 수도 있어요.",
         isQ1: true,
         options: [
           {
-            label: "백지 앞 초기 아이디어 및 컨셉 기획",
+            label: "백지 앞 초기 아이디어 및<br />컨셉 기획 단계",
             quote: "백지 앞 초기 아이디어 및 컨셉 기획 단계에서 병목 발생",
             target: "idea",
             pt: 15
           },
           {
-            label: "경쟁사 동향 파악과 레퍼런스 수집",
+            label: "끝없는 경쟁사 동향 파악과<br />레퍼런스 수집 단계",
             quote: "끝없는 경쟁사 동향 파악과 레퍼런스 수집으로 과부하 상태",
             target: "overload",
             pt: 15
           },
           {
-            label: "기획안 컨펌 대기와 수정 지옥",
-            quote: "끝나지 않는 기획안 컨펌 대기와 피드백 수정 지옥에 갇힘",
+            label: "기획안 컨펌 대기와<br />끝없는 수정 지옥 단계",
+            quote: "기획안 컨펌 대기와 피드백 수정 지옥에 갇힌 상태",
             target: "feedback",
             pt: 15
           },
           {
-            label: "클릭이 안 나오는 성과 개선과 전환율 방어",
+            label: "클릭이 안 나오는 성과 개선과<br />전환율 방어 단계",
             quote: "클릭이 안 나오는 광고 성과 개선과 전환율 방어에 시달림",
             target: "performance",
             pt: 15
@@ -443,79 +518,163 @@
       },
       {
         id: 2,
-        category: "Q2. 업무 환경 진단",
-        question: "🖥️ 지금 내 모니터 화면과 가장 비슷한 상태는?",
-        sub: "가장 가까운 항목 하나를 선택해 주세요.",
+        category: "Q2. 출근길 멘탈 체크",
+        question: "☕ 요즘 출근길 지하철에서<br />가장 자주 드는 생각은?",
+        sub: "오늘 아침 내 기분과 가장 비슷한 것을 골라주세요.",
         options: [
-          { label: "정체 모를 레퍼런스 브라우저 탭이 30개 이상 열려 있다", target: "overload", pt: 14 },
-          { label: "빈 기획서 문서와 커서만 1시간째 깜빡이고 있다", target: "idea", pt: 14 },
-          { label: "필요한 폴더만 깔끔하게 정리되어 있다", target: "calm", pt: 3 }
+          {
+            label: "오늘도 무사히 칼퇴만 했으면...<br />이미 체력이 바닥났다",
+            target: "burnout",
+            pt: 15
+          },
+          {
+            label: "또 무슨 새로운 기획을 내놓아야<br />하나 벌써부터 막막하다",
+            target: "idea",
+            pt: 13
+          },
+          {
+            label: "어제 세팅한 캠페인 성과가<br />어떨지 내심 기대된다",
+            target: "calm",
+            pt: 2
+          }
         ]
       },
       {
         id: 3,
-        category: "Q3. 피드백 내성 검사",
-        question: "💬 팀장님의 '음... 뭔가 좀 아쉽네요' 한마디에 내 반응은?",
-        sub: "솔직한 속마음을 골라주세요.",
+        category: "Q3. 업무 환경 스캔",
+        question: "🖥️ 지금 내 모니터 화면과<br />가장 비슷한 상태는?",
+        sub: "가장 가까운 항목 하나를 선택해 주세요.",
         options: [
-          { label: "속으로 눈물 삼키며 밤샘 수정할 각오부터 다진다", target: "feedback", pt: 15 },
-          { label: "어디가 어떻게 아쉬운지 근거 자료부터 다시 뒤진다", target: "performance", pt: 11 },
-          { label: "방향성만 구체적으로 여쭤보고 쿨하게 반영한다", target: "calm", pt: 3 }
+          {
+            label: "정체 모를 레퍼런스 브라우저 탭이<br />30개 이상 열려 있다",
+            target: "overload",
+            pt: 14
+          },
+          {
+            label: "빈 기획서 문서와 커서만<br />1시간째 깜빡이고 있다",
+            target: "idea",
+            pt: 14
+          },
+          {
+            label: "필요한 업무 폴더만<br />깔끔하게 정리되어 있다",
+            target: "calm",
+            pt: 3
+          }
         ]
       },
       {
         id: 4,
-        category: "Q4. 레퍼런스 탐색 습관",
-        question: "📱 좋은 광고 소재를 찾아야 할 때 나의 평소 행동은?",
-        sub: "평소 레퍼런스 서칭 패턴을 선택해 주세요.",
+        category: "Q4. 피드백 내성 검사",
+        question: "💬 '음... 뭔가 좀 아쉽네요'<br />팀장님 피드백에 내 반응은?",
+        sub: "솔직한 속마음을 골라주세요.",
         options: [
-          { label: "인스타, 핀터레스트, 쇼츠를 2시간 동안 정처 없이 스크롤한다", target: "overload", pt: 14 },
-          { label: "머릿속으로만 짜내다가 결국 늘 쓰던 익숙한 포맷을 쓴다", target: "idea", pt: 13 },
-          { label: "미리 모아둔 레퍼런스 아카이브에서 키워드로 바로 꺼내 쓴다", target: "calm", pt: 2 }
+          {
+            label: "속으로 눈물 삼키며<br />밤샘 수정할 각오부터 다진다",
+            target: "feedback",
+            pt: 15
+          },
+          {
+            label: "어디가 왜 아쉬운지<br />근거 자료부터 다시 뒤진다",
+            target: "performance",
+            pt: 11
+          },
+          {
+            label: "원하는 방향만 구체적으로<br />여쭤보고 쿨하게 반영한다",
+            target: "calm",
+            pt: 3
+          }
         ]
       },
       {
         id: 5,
-        category: "Q5. 성과 압박 지수",
-        question: "📉 광고 효율(CTR, ROAS)이 어제보다 뚝 떨어졌을 때 나는?",
-        sub: "데이터를 마주하는 순간의 반응을 선택해 주세요.",
+        category: "Q5. 레퍼런스 탐색 습관",
+        question: "📱 좋은 광고 소재를 찾아야 할 때<br />나의 평소 행동은?",
+        sub: "평소 레퍼런스 서칭 패턴을 선택해 주세요.",
         options: [
-          { label: "잘 나가는 경쟁사 요즘 광고부터 싹 다 뜯어보며 원인을 찾는다", target: "performance", pt: 15 },
-          { label: "일단 급한 대로 카피 문구와 썸네일 색깔부터 이것저것 바꿔본다", target: "burnout", pt: 12 },
-          { label: "기간별 추이를 차분히 확인하고 A/B 테스트 가설을 세운다", target: "calm", pt: 3 }
+          {
+            label: "인스타, 핀터레스트, 쇼츠를<br />2시간 동안 정처 없이 스크롤한다",
+            target: "overload",
+            pt: 14
+          },
+          {
+            label: "머릿속으로만 짜내다가<br />결국 늘 쓰던 익숙한 포맷을 쓴다",
+            target: "idea",
+            pt: 13
+          },
+          {
+            label: "미리 모아둔 아카이브에서<br />키워드로 바로 꺼내 쓴다",
+            target: "calm",
+            pt: 2
+          }
         ]
       },
       {
         id: 6,
-        category: "Q6. 크리에이티브 에너지",
-        question: "🔋 퇴근 1시간 전, 갑자기 '내일 오전까지 시안 2개만 더' 요청이 온다면?",
+        category: "Q6. 긴급 요청 대처법",
+        question: "🔋 퇴근 1시간 전, 갑자기<br />'내일 오전까지 시안 2개 더'라면?",
         sub: "위기 상황에서의 대처 방식을 골라주세요.",
         options: [
-          { label: "영혼이 빠져나가며 커피 한 잔 더 내리고 야근을 확정한다", target: "burnout", pt: 16 },
-          { label: "머리가 하얘져서 아무 아이디어도 떠오르지 않고 멍해진다", target: "idea", pt: 13 },
-          { label: "기존 검증된 템플릿을 활용해 빠르게 2가지 버전을 뽑아낸다", target: "calm", pt: 4 }
+          {
+            label: "영혼이 빠져나가며 커피 한 잔 더<br />내리고 야근을 확정한다",
+            target: "burnout",
+            pt: 16
+          },
+          {
+            label: "머리가 하얘져서 아무 아이디어도<br />떠오르지 않고 멍해진다",
+            target: "idea",
+            pt: 13
+          },
+          {
+            label: "검증된 템플릿을 활용해<br />빠르게 2가지 버전을 뽑아낸다",
+            target: "calm",
+            pt: 4
+          }
         ]
       },
       {
         id: 7,
-        category: "Q7. 설득과 보고 스타일",
-        question: "📊 내 기획안을 유관 부서나 상사에게 설득할 때 가장 힘든 점은?",
-        sub: "보고 과정에서 자주 겪는 어려움을 선택해 주세요.",
+        category: "Q7. 성과 압박 지수",
+        question: "📉 광고 효율(CTR, ROAS)이<br />어제보다 뚝 떨어졌을 때 나는?",
+        sub: "데이터를 마주하는 순간의 반응을 선택해 주세요.",
         options: [
-          { label: "'요즘 트렌드가 이렇다'를 증명할 객관적인 레퍼런스 근거 찾기", target: "feedback", pt: 14 },
-          { label: "이 기획이 실제 매출과 전환으로 이어질지 수치로 확신 주기", target: "performance", pt: 13 },
-          { label: "핵심 로직과 사례가 명확해서 큰 이견 없이 통과되는 편이다", target: "calm", pt: 2 }
+          {
+            label: "잘 나가는 경쟁사 요즘 광고부터<br />싹 다 뜯어보며 원인을 찾는다",
+            target: "performance",
+            pt: 15
+          },
+          {
+            label: "급한 대로 카피 문구와 썸네일<br />색깔부터 이것저것 바꿔본다",
+            target: "burnout",
+            pt: 12
+          },
+          {
+            label: "기간별 추이를 차분히 확인하고<br />A/B 테스트 가설을 세운다",
+            target: "calm",
+            pt: 3
+          }
         ]
       },
       {
         id: 8,
-        category: "Q8. 현재 번아웃 자가진단",
-        question: "☕ 요즘 출근길 지하철에서 가장 자주 드는 생각은?",
-        sub: "마지막 문항입니다! 오늘 아침 내 기분을 떠올려 보세요.",
+        category: "Q8. 설득과 보고 스타일",
+        question: "📊 내 기획안을 상사나 유관 부서에<br />설득할 때 가장 힘든 점은?",
+        sub: "마지막 문항입니다! 가장 공감되는 항목을 골라주세요.",
         options: [
-          { label: "오늘도 무사히 칼퇴만 했으면 좋겠다... 체력이 바닥났다", target: "burnout", pt: 15 },
-          { label: "또 무슨 새로운 기획을 내놓아야 하나 벌써부터 막막하다", target: "idea", pt: 13 },
-          { label: "어제 세팅한 캠페인 성과가 어떨지 내심 기대된다", target: "calm", pt: 2 }
+          {
+            label: "'요즘 트렌드가 이렇다'를 증명할<br />객관적인 레퍼런스 근거 찾기",
+            target: "feedback",
+            pt: 14
+          },
+          {
+            label: "이 기획이 실제 매출과 전환으로<br />이어질지 수치로 확신 주기",
+            target: "performance",
+            pt: 13
+          },
+          {
+            label: "핵심 로직과 사례가 명확해서<br />큰 이견 없이 통과되는 편이다",
+            target: "calm",
+            pt: 2
+          }
         ]
       }
     ];
@@ -524,77 +683,78 @@
     const RESULTS = {
       idea: {
         emoji: "💡",
-        title: "백지 공포증 및 아이디어 고갈 증후군",
-        desc: "빈 화면만 1시간째 노려보며 '뭔가 새로운 거 없나' 중얼거리는 상태입니다. 맨땅에 헤딩하는 기획 방식은 뇌 과부하와 야근만 부릅니다.",
-        dosage: "무에서 유를 창조하려 하지 말고, 검증된 고효율 소재 3개만 먼저 수집해 구조를 변형하세요.",
-        warning: "막막하다는 이유로 유튜브 쇼츠나 인스타 릴스를 목적 없이 1시간 이상 스크롤하는 행위 절대 금지.",
+        title: "백지 공포증 및<br />아이디어 고갈 증후군",
+        plainTitle: "백지 공포증 및 아이디어 고갈 증후군",
+        desc: "빈 화면만 1시간째 노려보며 고민하는 상태입니다.<br />맨땅에 헤딩하는 기획은 뇌 과부하와 야근만 부릅니다.",
+        dosage: "무에서 유를 창조하려 하지 말고,<br />검증된 고효율 소재 3개만 먼저 수집해 변형하세요.",
+        warning: "막막하다는 이유로 인스타나 쇼츠를<br />목적 없이 1시간 이상 스크롤하는 행위 절대 금지.",
         solutionName: "스니핏 레퍼런스 탐색 (Search)",
         featureLabel: "스니핏 탐색 바로가기 →",
-        featureUrl: "https://reference.snipit.im/search",
-        pillTag: "아이디어 급속 충전제"
+        featureUrl: "https://reference.snipit.im/search"
       },
       overload: {
         emoji: "🗂️",
-        title: "브라우저 탭 40개 정보 과부하 증후군",
-        desc: "수집한 레퍼런스는 산더미인데 정작 쓸 때 어디 저장했는지 못 찾는 상태입니다. 자료를 모으는 데 에너지를 다 써버려 정작 기획할 힘이 남아있지 않습니다.",
-        dosage: "무작정 캡처부터 하지 말고, 업종과 매체별로 분류된 아카이브에서 필요한 레퍼런스만 핀셋 추출하세요.",
-        warning: "카톡 '나에게 보내기' 창에 링크와 스크린샷을 무분별하게 던져놓는 습관을 즉시 중단하세요.",
+        title: "브라우저 탭 40개<br />정보 과부하 증후군",
+        plainTitle: "브라우저 탭 40개 정보 과부하 증후군",
+        desc: "수집한 레퍼런스는 산더미인데 정작 쓸 때 못 찾는 상태입니다.<br />자료를 모으는 데 에너지를 다 써버려 기획할 힘이 없습니다.",
+        dosage: "무작정 캡처부터 하지 말고, 업종과 매체별로<br />분류된 아카이브에서 필요한 레퍼런스만 추출하세요.",
+        warning: "카톡 '나에게 보내기' 창에 링크와 스크린샷을<br />무분별하게 던져놓는 습관을 즉시 중단하세요.",
         solutionName: "스니핏 레퍼런스 스토어 (Store)",
         featureLabel: "스니핏 스토어 바로가기 →",
-        featureUrl: "https://reference.snipit.im/store",
-        pillTag: "정보 과부하 해독제"
+        featureUrl: "https://reference.snipit.im/store"
       },
       feedback: {
         emoji: "🩹",
-        title: "컨펌 대기 및 수정 지옥 외상 후 스트레스",
-        desc: "'뭔가 좀 아쉽네요'라는 추상적인 피드백 한마디에 밤새 시안을 갈아엎는 상태입니다. 내 감각이 부족한 게 아니라 상사를 한 번에 설득할 '객관적 사례 근거'가 부족할 뿐입니다.",
-        dosage: "시안만 덩그러니 올리지 말고, 동종 업계 1위 브랜드들이 실제로 집행 중인 레퍼런스 사례를 함께 첨부하세요.",
-        warning: "피드백 의도를 확인하지 않은 채 혼자 추측해서 시안 5개를 미리 만들어가는 과잉 충성 금지.",
+        title: "컨펌 대기 및 수정 지옥<br />외상 후 스트레스",
+        plainTitle: "컨펌 대기 및 수정 지옥 외상 후 스트레스",
+        desc: "'뭔가 좀 아쉽네요' 한마디에 밤새 시안을 갈아엎는 상태입니다.<br />상사를 한 번에 설득할 객관적 사례 근거가 필요할 뿐입니다.",
+        dosage: "시안만 덩그러니 올리지 말고, 동종 업계 1위<br />브랜드들이 집행 중인 실제 사례를 함께 첨부하세요.",
+        warning: "피드백 의도를 확인하지 않은 채 혼자 추측해서<br />시안 5개를 미리 만들어가는 과잉 충성 금지.",
         solutionName: "스니핏 브랜드 아카이브 (Brand Archive)",
         featureLabel: "브랜드 아카이브 바로가기 →",
-        featureUrl: "https://reference.snipit.im/monitoring/explore",
-        pillTag: "컨펌 프리패스 처방약"
+        featureUrl: "https://reference.snipit.im/monitoring/explore"
       },
       performance: {
         emoji: "📈",
-        title: "CTR 및 전환율 압박 과호흡 증후군",
-        desc: "새로고침을 누를 때마다 떨어지는 광고 효율에 심장이 쫄깃해지는 상태입니다. 우리 계정 데이터만 들여다봐서는 이미 식상해진 소재의 돌파구를 찾기 어렵습니다.",
-        dosage: "지금 당장 소비자가 반응하고 있는 인플루언서 협업 콘텐츠와 트렌드 후킹 포인트를 벤치마킹하세요.",
-        warning: "원인 분석 없이 기존 소재의 텍스트 폰트나 배경색만 미세하게 바꾸며 요행을 바라는 행위 금지.",
+        title: "CTR 및 전환율 압박<br />과호흡 증후군",
+        plainTitle: "CTR 및 전환율 압박 과호흡 증후군",
+        desc: "새로고침할 때마다 떨어지는 광고 효율에 심장이 쫄깃한 상태입니다.<br />우리 계정 데이터만 봐서는 식상해진 소재의 돌파구가 안 보입니다.",
+        dosage: "지금 소비자가 반응하는 인플루언서 협업 콘텐츠와<br />트렌드 후킹 포인트를 즉시 벤치마킹하세요.",
+        warning: "원인 분석 없이 기존 소재의 폰트나 배경색만<br />미세하게 바꾸며 요행을 바라는 행위 금지.",
         solutionName: "스니핏 인플루언서 분석 (Influencer)",
         featureLabel: "인플루언서 탭 바로가기 →",
-        featureUrl: "https://reference.snipit.im/influencer",
-        pillTag: "전환율 부스터 처방약"
+        featureUrl: "https://reference.snipit.im/influencer"
       },
       burnout: {
         emoji: "🪫",
-        title: "카페인 연명형 만성 야근 번아웃",
-        desc: "아이스 아메리카노 수혈로 버티며 반복적인 소재 기획과 리서치에 체력이 완전히 방전된 상태입니다. 지금 필요한 건 더 많은 야근이 아니라 리서치 시간을 1/10로 줄여줄 AI 파트너입니다.",
-        dosage: "단순 반복되는 레퍼런스 요약과 인사이트 도출은 AI 에이전트에게 맡기고, 마케터님은 최종 의사결정만 하세요.",
-        warning: "오늘 밤 9시 이후에도 노트북을 끄지 않고 레퍼런스 사이트를 배회하는 행위 절대 금지.",
+        title: "카페인 연명형<br />만성 야근 번아웃",
+        plainTitle: "카페인 연명형 만성 야근 번아웃",
+        desc: "아이스 아메리카노로 버티며 반복 리서치에 방전된 상태입니다.<br />지금 필요한 건 야근이 아니라 시간을 줄여줄 AI 파트너입니다.",
+        dosage: "단순 반복되는 레퍼런스 요약과 인사이트 도출은<br />AI 에이전트에게 맡기고 최종 의사결정만 하세요.",
+        warning: "오늘 밤 9시 이후에도 노트북을 끄지 않고<br />레퍼런스 사이트를 배회하는 행위 절대 금지.",
         solutionName: "스니핏 AI 에이전트 (AI Agent)",
         featureLabel: "스니핏 AI 에이전트 바로가기 →",
-        featureUrl: "https://reference.snipit.im/agent",
-        pillTag: "칼퇴 보장 긴급 수액"
+        featureUrl: "https://reference.snipit.im/agent"
       },
       calm: {
         emoji: "✨",
-        title: "강철 멘탈 상위 1% 슈퍼 루키 마케터",
-        desc: "업무 압박 속에서도 자신만의 기준과 루틴을 잃지 않는 건강한 상태입니다! 다만 더 높은 성과와 칼퇴를 위해 트렌드 탐색 시간까지 아낀다면 완벽합니다.",
-        dosage: "지금의 좋은 업무 루틴을 유지하면서, 최신 브랜드 캠페인 아카이브만 주 1회 가볍게 스캔하세요.",
-        warning: "방심하고 레퍼런스 업데이트를 멈추는 순간 순식간에 트렌드 뒤처짐 증후군이 찾아올 수 있습니다.",
+        title: "강철 멘탈 상위 1%<br />슈퍼 루키 마케터",
+        plainTitle: "강철 멘탈 상위 1% 슈퍼 루키 마케터",
+        desc: "업무 압박 속에서도 기준과 루틴을 잃지 않는 건강한 상태입니다!<br />트렌드 탐색 시간까지 아낀다면 완벽한 칼퇴가 가능합니다.",
+        dosage: "지금의 좋은 업무 루틴을 유지하면서,<br />최신 브랜드 캠페인 아카이브만 주 1회 스캔하세요.",
+        warning: "방심하고 레퍼런스 업데이트를 멈추는 순간<br />순식간에 트렌드 뒤처짐 증후군이 찾아올 수 있습니다.",
         solutionName: "스니핏 레퍼런스 탐색 (Search)",
         featureLabel: "스니핏 탐색 바로가기 →",
-        featureUrl: "https://reference.snipit.im/search",
-        pillTag: "퍼포먼스 유지 영양제"
+        featureUrl: "https://reference.snipit.im/search"
       }
     };
 
     // 상태 관리
     let currentStep = 0;
     let answers = new Array(QUESTIONS.length).fill(null);
-    let q1CustomText = "";
+    let customSituationText = "";
     let patientName = "익명의 마케터";
+    let currentDiagnosisPlainTitle = "백지 공포증 및 아이디어 고갈 증후군";
 
     // DOM 요소
     const screenIntro = document.getElementById("screen-intro");
@@ -616,7 +776,7 @@
       patientName = val ? val : "익명의 마케터";
       currentStep = 0;
       answers = new Array(QUESTIONS.length).fill(null);
-      q1CustomText = "";
+      customSituationText = "";
       q1CustomInput.value = "";
 
       screenIntro.classList.add("hidden");
@@ -626,12 +786,12 @@
 
     // Q1 주관식 입력 감지
     q1CustomInput.addEventListener("input", (e) => {
-      q1CustomText = e.target.value.trim();
+      customSituationText = e.target.value.trim();
       updateQ1NextButton();
     });
 
     function updateQ1NextButton() {
-      const hasSelection = answers[0] !== null || q1CustomText.length > 0;
+      const hasSelection = answers[0] !== null || customSituationText.length > 0;
       if (hasSelection) {
         btnQ1Next.disabled = false;
         btnQ1Next.classList.remove("bg-slate-200", "text-slate-400", "cursor-not-allowed");
@@ -645,7 +805,7 @@
 
     // Q1 다음 문항 이동
     btnQ1Next.addEventListener("click", () => {
-      if (answers[0] === null && q1CustomText.length === 0) return;
+      if (answers[0] === null && customSituationText.length === 0) return;
       currentStep = 1;
       renderQuestion();
     });
@@ -672,7 +832,7 @@
       document.getElementById("quiz-progress-bar").style.width = `${percent}%`;
 
       document.getElementById("quiz-category").textContent = q.category;
-      document.getElementById("quiz-question").textContent = q.question;
+      document.getElementById("quiz-question").innerHTML = q.question;
       document.getElementById("quiz-sub").textContent = q.sub;
 
       const optionsContainer = document.getElementById("quiz-options");
@@ -683,12 +843,12 @@
         const btn = document.createElement("button");
         btn.type = "button";
         const isSelected = answers[currentStep] === idx;
-        btn.className = `option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border border-slate-200 bg-white flex items-center gap-3 cursor-pointer ${isSelected ? "selected" : ""}`;
+        btn.className = `option-btn w-full text-left p-3.5 rounded-2xl border border-slate-200 bg-white flex items-center gap-3 cursor-pointer ${isSelected ? "selected" : ""}`;
         btn.innerHTML = `
-          <span class="option-badge w-6 h-6 rounded-lg border border-slate-200 flex items-center justify-center text-xs font-extrabold text-slate-500 shrink-0">
+          <span class="option-badge w-6 h-6 rounded-lg border border-slate-200 flex items-center justify-center text-[11px] font-extrabold text-slate-500 shrink-0">
             ${labels[idx]}
           </span>
-          <span class="text-[13.5px] sm:text-[14px] font-semibold text-slate-800 leading-snug">
+          <span class="text-[13px] font-semibold text-slate-800 leading-[1.38]">
             ${opt.label}
           </span>
         `;
@@ -696,17 +856,14 @@
         btn.addEventListener("click", () => {
           answers[currentStep] = idx;
 
-          // 선택 스타일 즉시 반영
           Array.from(optionsContainer.children).forEach((child, cIdx) => {
             if (cIdx === idx) child.classList.add("selected");
             else child.classList.remove("selected");
           });
 
           if (q.isQ1) {
-            // Q1은 바로 넘어가지 않고 주관식 입력 후 다음 버튼을 누를 수 있게 유지
             updateQ1NextButton();
           } else {
-            // Q2~Q8은 자연스럽게 다음 문항으로 자동 이동
             setTimeout(() => {
               if (currentStep < total - 1) {
                 currentStep++;
@@ -721,7 +878,6 @@
         optionsContainer.appendChild(btn);
       });
 
-      // Q1 전용 UI 토글
       if (q.isQ1) {
         q1CustomBox.classList.remove("hidden");
         btnQ1Next.classList.remove("hidden");
@@ -771,13 +927,11 @@
         }
       });
 
-      // Q1 주관식만 입력하고 객관식을 안 골랐을 경우 기본 점수 보정
-      if (answers[0] === null && q1CustomText.length > 0) {
+      if (answers[0] === null && customSituationText.length > 0) {
         scores.idea += 15;
         totalPt += 15;
       }
 
-      // 최고 점수 증상 도출
       let topKey = "idea";
       let maxVal = -1;
       for (const key of ["idea", "overload", "feedback", "performance", "burnout", "calm"]) {
@@ -787,11 +941,10 @@
         }
       }
 
-      // PT 지수 0~100 범위로 환산
       const displayPt = Math.min(99, Math.max(24, Math.round((totalPt / 118) * 100)));
       const res = RESULTS[topKey];
+      currentDiagnosisPlainTitle = res.plainTitle;
 
-      // 날짜 및 처방 번호 생성
       const now = new Date();
       const yyyy = now.getFullYear();
       const mm = String(now.getMonth() + 1).padStart(2, "0");
@@ -802,61 +955,142 @@
       document.getElementById("rx-date").textContent = `${yyyy}.${mm}.${dd} 조제`;
       document.getElementById("rx-patient-name").textContent = patientName;
 
-      // 호소 증상 문구 조합
       let symptomText = "전반적인 마케팅 실무 피로 누적";
       if (answers[0] !== null) {
         symptomText = QUESTIONS[0].options[answers[0]].quote;
       }
-      if (q1CustomText) {
-        symptomText = answers[0] !== null ? `${symptomText} (${q1CustomText})` : q1CustomText;
+      if (customSituationText) {
+        symptomText = answers[0] !== null ? `${symptomText} (${customSituationText})` : customSituationText;
       }
       document.getElementById("rx-symptom-quote").textContent = `"${symptomText}"`;
 
       document.getElementById("rx-pt-score").textContent = `${displayPt} PT`;
       document.getElementById("rx-emoji").textContent = res.emoji;
-      document.getElementById("rx-title").textContent = res.title;
-      document.getElementById("rx-desc").textContent = res.desc;
-      document.getElementById("rx-dosage").textContent = res.dosage;
-      document.getElementById("rx-warning").textContent = res.warning;
-      document.getElementById("rx-pill-tag").textContent = res.pillTag;
+      document.getElementById("rx-title").innerHTML = res.title;
+      document.getElementById("rx-desc").innerHTML = res.desc;
+      document.getElementById("rx-dosage").innerHTML = res.dosage;
+      document.getElementById("rx-warning").innerHTML = res.warning;
       document.getElementById("rx-solution-name").textContent = res.solutionName;
 
-      // 서브 CTA 링크 연결
       const directBtn = document.getElementById("btn-direct-feature");
       const directLabel = document.getElementById("direct-feature-label");
       directBtn.href = res.featureUrl;
       directLabel.textContent = res.featureLabel;
     }
 
-    // 처방전 이미지 저장 (일반 브라우저 다운로드 + iframe/인앱 환경 대체 모달 지원)
-    const btnSaveImg = document.getElementById("btn-save-img");
+    // 토스트 유틸리티
     const toastMsg = document.getElementById("toast-msg");
+    let toastTimer = null;
+    function showToast(text) {
+      toastMsg.innerHTML = text;
+      toastMsg.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastMsg.classList.add("hidden");
+      }, 3400);
+    }
+
+    // 친구에게 공유하기 (닉네임 & 병명 자동 삽입 문구 복사 + 모바일 공유 시트 연동)
+    const btnShareFriend = document.getElementById("btn-share-friend");
+    btnShareFriend.addEventListener("click", async () => {
+      const shareUrl = "https://mlnhhii.github.io/snipit-rx/";
+      const shareMessage = `나는 '${patientName}'이야! 지금 '${currentDiagnosisPlainTitle}' 상태라니까 너도 30초 만에 마케터 처방전 받아봐 💊\n👉 ${shareUrl}`;
+
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareMessage);
+          copied = true;
+        }
+      } catch (e) {
+        copied = false;
+      }
+
+      if (!copied) {
+        const tempArea = document.createElement("textarea");
+        tempArea.value = shareMessage;
+        tempArea.style.position = "fixed";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand("copy");
+          copied = true;
+        } catch (err) {}
+        document.body.removeChild(tempArea);
+      }
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "SNIPIT 마케터 긴급 처방전",
+            text: shareMessage
+          });
+          return;
+        } catch (err) {}
+      }
+
+      if (copied) {
+        showToast("📋 초대 문구와 테스트 링크가 복사되었습니다!<br />카톡이나 인스타 DM에 바로 붙여넣기 하세요.");
+      } else {
+        showToast("⚠️ 복사에 실패했습니다. 브라우저 주소를 복사해 공유해 주세요.");
+      }
+    });
+
+    // 처방전 이미지 저장 (html2canvas 캡처 시 배지·도장·십자가 수직 쏠림 완벽 보정)
+    const btnSaveImg = document.getElementById("btn-save-img");
     const fallbackModal = document.getElementById("img-fallback-modal");
     const generatedImg = document.getElementById("generated-rx-img");
     const btnCloseModal = document.getElementById("btn-close-modal");
 
-    function showToast(text) {
-      toastMsg.textContent = text;
-      toastMsg.classList.remove("hidden");
-      setTimeout(() => {
-        toastMsg.classList.add("hidden");
-      }, 3200);
-    }
-
     btnSaveImg.addEventListener("click", async () => {
       const targetEl = document.getElementById("prescription-capture-area");
       btnSaveImg.disabled = true;
-      btnSaveImg.innerHTML = `<span>⏳</span> 이미지 생성 중...`;
+      btnSaveImg.innerHTML = `<span>⏳</span> 약봉투 생성 중...`;
 
       try {
         const canvas = await html2canvas(targetEl, {
           scale: 2,
-          backgroundColor: "#F4F7FB",
-          useCORS: true
+          backgroundColor: "#F2F6FC",
+          useCORS: true,
+          onclone: (clonedDoc) => {
+            // 1. 십자가 아이콘 박스 수직 정렬 보정
+            const crossBox = clonedDoc.getElementById("rx-cross-box");
+            if (crossBox) {
+              crossBox.style.display = "block";
+              crossBox.style.textAlign = "center";
+              crossBox.style.lineHeight = "34px";
+              crossBox.style.paddingTop = "0px";
+            }
+            // 2. 조제확인 빨간 직인 수직 정렬 및 회전 보정
+            const stampBox = clonedDoc.getElementById("rx-stamp-box");
+            if (stampBox) {
+              stampBox.style.display = "inline-block";
+              stampBox.style.padding = "3px 7px 5px 7px";
+              stampBox.style.lineHeight = "1.1";
+              stampBox.style.transform = "rotate(-3deg)";
+            }
+            // 3. 피로도 PT 배지 & 최종 임상 진단명 배지 & 처방완료 배지 수직 보정
+            ["rx-pt-badge", "rx-diag-badge", "rx-done-badge"].forEach((id) => {
+              const badge = clonedDoc.getElementById(id);
+              if (badge) {
+                badge.style.display = "inline-block";
+                badge.style.paddingTop = "2px";
+                badge.style.paddingBottom = "5px";
+                badge.style.lineHeight = "1.2";
+                badge.style.verticalAlign = "middle";
+              }
+            });
+            // 4. 추천 솔루션 알약 아이콘 박스 정렬 보정
+            const pillBox = clonedDoc.getElementById("rx-pill-icon-box");
+            if (pillBox) {
+              pillBox.style.display = "block";
+              pillBox.style.textAlign = "center";
+              pillBox.style.lineHeight = "30px";
+            }
+          }
         });
         const dataUrl = canvas.toDataURL("image/png");
-
-        // iframe(노션 등) 내부인지 감지
         const isInIframe = window.self !== window.top;
 
         if (isInIframe) {
@@ -864,18 +1098,18 @@
           fallbackModal.classList.remove("hidden");
         } else {
           const link = document.createElement("a");
-          link.download = `SNIPIT_처방전_${patientName}.png`;
+          link.download = `SNIPIT_조제약봉투_${patientName}.png`;
           link.href = dataUrl;
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
-          showToast("✅ 처방전 이미지가 기기에 저장되었습니다!");
+          showToast("✅ 조제약 봉투 이미지가 기기에 저장되었습니다!");
         }
       } catch (err) {
         showToast("⚠️ 현재 브라우저에서는 화면 캡처를 이용해 주세요.");
       } finally {
         btnSaveImg.disabled = false;
-        btnSaveImg.innerHTML = `<span>📥</span> 처방전 이미지 저장`;
+        btnSaveImg.innerHTML = `<span>📥</span> 이미지 저장`;
       }
     });
 
