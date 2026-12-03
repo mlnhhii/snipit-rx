@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SNIPIT RX CLINIC | 마케터 레퍼런스 긴급 처방전</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" crossorigin="anonymous" />
   <style>
     * {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
@@ -755,6 +754,7 @@
     let customSituationText = "";
     let patientName = "익명의 마케터";
     let currentDiagnosisPlainTitle = "백지 공포증 및 아이디어 고갈 증후군";
+    let currentResultData = null;
 
     // DOM 요소
     const screenIntro = document.getElementById("screen-intro");
@@ -951,8 +951,11 @@
       const dd = String(now.getDate()).padStart(2, "0");
       const randomNo = Math.floor(100 + Math.random() * 900);
 
-      document.getElementById("rx-number").textContent = `NO. ${yyyy}-${randomNo}`;
-      document.getElementById("rx-date").textContent = `${yyyy}.${mm}.${dd} 조제`;
+      const rxNumberStr = `NO. ${yyyy}-${randomNo}`;
+      const rxDateStr = `${yyyy}.${mm}.${dd} 조제`;
+
+      document.getElementById("rx-number").textContent = rxNumberStr;
+      document.getElementById("rx-date").textContent = rxDateStr;
       document.getElementById("rx-patient-name").textContent = patientName;
 
       let symptomText = "전반적인 마케팅 실무 피로 누적";
@@ -972,145 +975,538 @@
       document.getElementById("rx-warning").innerHTML = res.warning;
       document.getElementById("rx-solution-name").textContent = res.solutionName;
 
+      currentResultData = {
+        rxNumber: rxNumberStr,
+        rxDate: rxDateStr,
+        patientName,
+        symptomText: `"${symptomText}"`,
+        ptScore: `${displayPt} PT`,
+        emoji: res.emoji,
+        title: res.title.replace(/<br\s*\/?>/gi, " "),
+        desc: res.desc.replace(/<br\s*\/?>/gi, " "),
+        dosage: res.dosage.replace(/<br\s*\/?>/gi, " "),
+        warning: res.warning.replace(/<br\s*\/?>/gi, " "),
+        solutionName: res.solutionName
+      };
+
       const directBtn = document.getElementById("btn-direct-feature");
       const directLabel = document.getElementById("direct-feature-label");
       directBtn.href = res.featureUrl;
       directLabel.textContent = res.featureLabel;
     }
-
-    // 토스트 유틸리티
-    const toastMsg = document.getElementById("toast-msg");
-    let toastTimer = null;
-    function showToast(text) {
-      toastMsg.innerHTML = text;
-      toastMsg.classList.remove("hidden");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastMsg.classList.add("hidden");
-      }, 3400);
-    }
-
-    // 친구에게 공유하기 (닉네임 & 병명 자동 삽입 문구 복사 + 모바일 공유 시트 연동)
+    // 처방전 이미지 저장 (순수 HTML5 Canvas로 직접 그려서 1px 오차 없이 완벽 렌더링)
     const btnShareFriend = document.getElementById("btn-share-friend");
-    btnShareFriend.addEventListener("click", async () => {
-      const shareUrl = "https://mlnhhii.github.io/snipit-rx/";
-      const shareMessage = `나는 '${patientName}'이야! 지금 '${currentDiagnosisPlainTitle}' 상태라니까 너도 30초 만에 마케터 처방전 받아봐 💊\n👉 ${shareUrl}`;
-
-      let copied = false;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(shareMessage);
-          copied = true;
-        }
-      } catch (e) {
-        copied = false;
-      }
-
-      if (!copied) {
-        const tempArea = document.createElement("textarea");
-        tempArea.value = shareMessage;
-        tempArea.style.position = "fixed";
-        tempArea.style.opacity = "0";
-        document.body.appendChild(tempArea);
-        tempArea.select();
-        try {
-          document.execCommand("copy");
-          copied = true;
-        } catch (err) {}
-        document.body.removeChild(tempArea);
-      }
-
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: "SNIPIT 마케터 긴급 처방전",
-            text: shareMessage
-          });
-          return;
-        } catch (err) {}
-      }
-
-      if (copied) {
-        showToast("📋 초대 문구와 테스트 링크가 복사되었습니다!<br />카톡이나 인스타 DM에 바로 붙여넣기 하세요.");
-      } else {
-        showToast("⚠️ 복사에 실패했습니다. 브라우저 주소를 복사해 공유해 주세요.");
-      }
-    });
-
-    // 처방전 이미지 저장 (html2canvas 캡처 시 배지·도장·십자가 수직 쏠림 완벽 보정)
+    const toastMsg = document.getElementById("toast-msg");
     const btnSaveImg = document.getElementById("btn-save-img");
     const fallbackModal = document.getElementById("img-fallback-modal");
     const generatedImg = document.getElementById("generated-rx-img");
     const btnCloseModal = document.getElementById("btn-close-modal");
 
-    btnSaveImg.addEventListener("click", async () => {
-      const targetEl = document.getElementById("prescription-capture-area");
+    function showToast(text) {
+      toastMsg.textContent = text;
+      toastMsg.classList.remove("hidden");
+      setTimeout(() => {
+        toastMsg.classList.add("hidden");
+      }, 3200);
+    }
+
+    // 친구 공유하기 (클립보드 복사 + 모바일 공유 시트 지원)
+    btnShareFriend.addEventListener("click", async () => {
+      const shareUrl = "https://mlnhhii.github.io/snipit-rx/";
+      const shareText = `💊 [마케터 긴급 처방전 도착]\n\n환자명 : '${patientName}'\n진단명 : [${currentDiagnosisPlainTitle}]\n\n너는 무슨 병 걸렸는지 30초 만에 진단해 봐 👇\n👉 ${shareUrl}`;
+
+      try {
+        const tempTextarea = document.createElement("textarea");
+        tempTextarea.value = shareText;
+        tempTextarea.style.position = "fixed";
+        tempTextarea.style.opacity = "0";
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempTextarea);
+        showToast("💌 공유 문구와 링크가 복사되었습니다! 카톡창에 붙여넣기 하세요.");
+      } catch (e) {
+        showToast("링크를 복사해 친구에게 공유해 보세요!");
+      }
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "SNIPIT RX CLINIC | 마케터 긴급 처방전",
+            text: shareText
+          });
+        } catch (err) {}
+      }
+    });
+
+    // 캔버스 둥근 사각형 헬퍼 함수
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    // 캔버스 텍스트 자동 줄바꿈 헬퍼 함수
+    function getWrappedLines(ctx, text, maxWidth) {
+      const words = text.split(" ");
+      const lines = [];
+      let currentLine = "";
+
+      for (let i = 0; i < words.length; i++) {
+        const word = words[i];
+        const testLine = currentLine ? currentLine + " " + word : word;
+        if (ctx.measureText(testLine).width <= maxWidth) {
+          currentLine = testLine;
+        } else {
+          if (currentLine) lines.push(currentLine);
+          if (ctx.measureText(word).width > maxWidth) {
+            let subWord = "";
+            for (const char of word) {
+              if (ctx.measureText(subWord + char).width > maxWidth) {
+                lines.push(subWord);
+                subWord = char;
+              } else {
+                subWord += char;
+              }
+            }
+            currentLine = subWord;
+          } else {
+            currentLine = word;
+          }
+        }
+      }
+      if (currentLine) lines.push(currentLine);
+      return lines;
+    }
+
+    // 조제약 봉투를 캔버스에 직접 그리는 함수
+    function renderPrescriptionCanvas(data) {
+      const scale = 2;
+      const W = 400;
+      const pad = 20;
+      const cardX = pad;
+      const cardW = W - pad * 2;
+      const innerPad = 20;
+      const contentW = cardW - innerPad * 2;
+
+      const tempCanvas = document.createElement("canvas");
+      const tCtx = tempCanvas.getContext("2d");
+      const fontStack = "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+
+      // 1. 각 영역 텍스트 줄바꿈 미리 계산하여 전체 높이 산출
+      tCtx.font = `600 11.5px ${fontStack}`;
+      const symptomLines = getWrappedLines(tCtx, data.symptomText, contentW - 102);
+      const symptomRowH = Math.max(34, symptomLines.length * 16 + 16);
+
+      tCtx.font = `800 18px ${fontStack}`;
+      const titleLines = getWrappedLines(tCtx, data.title, contentW - 58);
+      const titleBlockH = Math.max(26, titleLines.length * 24);
+
+      tCtx.font = `400 12px ${fontStack}`;
+      const descLines = getWrappedLines(tCtx, data.desc, contentW - 28);
+      const diagBoxH = 44 + titleBlockH + 8 + descLines.length * 18 + 14;
+
+      tCtx.font = `400 11.5px ${fontStack}`;
+      const dosageLines = getWrappedLines(tCtx, data.dosage, contentW - 24);
+      const dosageBoxH = 34 + dosageLines.length * 17 + 10;
+
+      const warningLines = getWrappedLines(tCtx, data.warning, contentW - 24);
+      const warningBoxH = 34 + warningLines.length * 17 + 10;
+
+      const totalCardBodyH = 20 + 54 + 14 + (34 + symptomRowH + 34) + 14 + diagBoxH + 10 + dosageBoxH + 8 + warningBoxH + 14 + 68 + 14 + 92 + 18;
+      const totalH = pad + 8 + totalCardBodyH + 8 + pad;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W * scale;
+      canvas.height = totalH * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+      ctx.textBaseline = "middle";
+
+      // 전체 배경색
+      ctx.fillStyle = "#F2F6FC";
+      ctx.fillRect(0, 0, W, totalH);
+
+      let curY = pad;
+
+      // 상단 톱니 절취선
+      const toothW = 12;
+      const toothH = 8;
+      ctx.fillStyle = "#FFFFFF";
+      for (let tx = cardX; tx < cardX + cardW; tx += toothW) {
+        const w = Math.min(toothW, cardX + cardW - tx);
+        ctx.beginPath();
+        ctx.moveTo(tx, curY + toothH);
+        ctx.lineTo(tx + w / 2, curY);
+        ctx.lineTo(tx + w, curY + toothH);
+        ctx.closePath();
+        ctx.fill();
+      }
+      curY += toothH;
+
+      // 약봉투 흰색 본체 배경
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(cardX, curY, cardW, totalCardBodyH);
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cardX, curY);
+      ctx.lineTo(cardX, curY + totalCardBodyH);
+      ctx.moveTo(cardX + cardW, curY);
+      ctx.lineTo(cardX + cardW, curY + totalCardBodyH);
+      ctx.stroke();
+
+      let y = curY + 20;
+      const leftX = cardX + innerPad;
+      const rightX = cardX + cardW - innerPad;
+
+      // 1) 상단 약국 헤더 & 십자가 아이콘
+      ctx.fillStyle = "#3B66F5";
+      drawRoundRect(ctx, leftX, y, 36, 36, 10);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(leftX + 16, y + 10, 4, 16);
+      ctx.fillRect(leftX + 10, y + 16, 16, 4);
+
+      ctx.fillStyle = "#3B66F5";
+      ctx.font = `800 10px ${fontStack}`;
+      ctx.textAlign = "left";
+      ctx.fillText("SNIPIT RX PHARMACY", leftX + 46, y + 10);
+
+      ctx.fillStyle = "#0F172A";
+      ctx.font = `900 17px ${fontStack}`;
+      ctx.fillText("조제약봉투", leftX + 46, y + 27);
+
+      // 빨간색 '조제확인' 직인
+      ctx.save();
+      ctx.translate(rightX - 28, y + 11);
+      ctx.rotate((-3 * Math.PI) / 180);
+      ctx.strokeStyle = "rgba(239, 68, 68, 0.85)";
+      ctx.lineWidth = 1.6;
+      drawRoundRect(ctx, -26, -10, 52, 20, 4);
+      ctx.stroke();
+      ctx.fillStyle = "#EF4444";
+      ctx.font = `900 10px ${fontStack}`;
+      ctx.textAlign = "center";
+      ctx.fillText("조제확인", 0, 0.5);
+      ctx.restore();
+
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = `600 10px monospace`;
+      ctx.textAlign = "right";
+      ctx.fillText(data.rxDate, rightX, y + 31);
+
+      y += 48;
+      ctx.strokeStyle = "#3B66F5";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(leftX, y);
+      ctx.lineTo(rightX, y);
+      ctx.stroke();
+
+      y += 14;
+
+      // 2) 환자 성명 / 호소 증상 / 복용 시간 표
+      const tableH = 34 + symptomRowH + 34;
+      const col1W = 86;
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 1;
+      drawRoundRect(ctx, leftX, y, contentW, tableH, 10);
+      ctx.stroke();
+
+      // 표 좌측 라벨 배경
+      ctx.save();
+      drawRoundRect(ctx, leftX, y, contentW, tableH, 10);
+      ctx.clip();
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fillRect(leftX, y, col1W, tableH);
+      ctx.restore();
+
+      // 표 구분선
+      ctx.beginPath();
+      ctx.moveTo(leftX + col1W, y);
+      ctx.lineTo(leftX + col1W, y + tableH);
+      ctx.moveTo(leftX, y + 34);
+      ctx.lineTo(rightX, y + 34);
+      ctx.moveTo(leftX, y + 34 + symptomRowH);
+      ctx.lineTo(rightX, y + 34 + symptomRowH);
+      ctx.stroke();
+
+      // 행 1: 환자 성명 + 피로도 PT 뱃지
+      ctx.fillStyle = "#64748B";
+      ctx.font = `700 11px ${fontStack}`;
+      ctx.textAlign = "left";
+      ctx.fillText("환자 성명", leftX + 10, y + 17);
+
+      ctx.fillStyle = "#0F172A";
+      ctx.font = `800 12px ${fontStack}`;
+      ctx.fillText(`${data.patientName} 님`, leftX + col1W + 10, y + 17);
+
+      const ptBadgeText = `피로도 ${data.ptScore}`;
+      ctx.font = `800 10.5px ${fontStack}`;
+      const ptBadgeW = ctx.measureText(ptBadgeText).width + 14;
+      ctx.fillStyle = "#EEF3FF";
+      drawRoundRect(ctx, rightX - ptBadgeW - 8, y + 7, ptBadgeW, 20, 5);
+      ctx.fill();
+      ctx.fillStyle = "#3B66F5";
+      ctx.textAlign = "center";
+      ctx.fillText(ptBadgeText, rightX - ptBadgeW / 2 - 8, y + 17.5);
+
+      // 행 2: 호소 증상
+      const row2Y = y + 34;
+      ctx.fillStyle = "#64748B";
+      ctx.font = `700 11px ${fontStack}`;
+      ctx.textAlign = "left";
+      ctx.fillText("호소 증상", leftX + 10, row2Y + symptomRowH / 2);
+
+      ctx.fillStyle = "#334155";
+      ctx.font = `600 11.5px ${fontStack}`;
+      symptomLines.forEach((line, idx) => {
+        ctx.fillText(line, leftX + col1W + 10, row2Y + 14 + idx * 16);
+      });
+
+      // 행 3: 복용 시간
+      const row3Y = row2Y + symptomRowH;
+      ctx.fillStyle = "#64748B";
+      ctx.font = `700 11px ${fontStack}`;
+      ctx.fillText("복용 시간", leftX + 10, row3Y + 17);
+
+      ctx.font = `700 10.5px ${fontStack}`;
+      ctx.fillStyle = "#334155";
+      ctx.fillText("☑ 아침   ☑ 점심   ☑ 저녁", leftX + col1W + 10, row3Y + 17);
+      ctx.fillStyle = "#3B66F5";
+      ctx.textAlign = "right";
+      ctx.fillText("☑ 기획 전 5분", rightX - 8, row3Y + 17);
+
+      y += tableH + 14;
+
+      // 3) 핵심 진단명 박스
+      ctx.fillStyle = "#F4F7FF";
+      ctx.strokeStyle = "#DCE6FF";
+      ctx.lineWidth = 1;
+      drawRoundRect(ctx, leftX, y, contentW, diagBoxH, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      // '최종 임상 진단명' 뱃지
+      ctx.fillStyle = "#FFFFFF";
+      drawRoundRect(ctx, leftX + 14, y + 12, 86, 20, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#3B66F5";
+      ctx.font = `700 10.5px ${fontStack}`;
+      ctx.textAlign = "center";
+      ctx.fillText("최종 임상 진단명", leftX + 57, y + 22.5);
+
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = `700 10.5px ${fontStack}`;
+      ctx.textAlign = "right";
+      ctx.fillText("1일 1회 복용 권장", rightX - 14, y + 22.5);
+
+      // 진단 이모지 & 병명
+      ctx.font = `400 20px ${fontStack}`;
+      ctx.textAlign = "left";
+      ctx.fillText(data.emoji, leftX + 14, y + 54);
+
+      ctx.fillStyle = "#0F172A";
+      ctx.font = `800 18px ${fontStack}`;
+      titleLines.forEach((line, idx) => {
+        ctx.fillText(line, leftX + 42, y + 53 + idx * 24);
+      });
+
+      // 병명 상세 설명
+      const descStartY = y + 44 + titleBlockH + 12;
+      ctx.fillStyle = "#475569";
+      ctx.font = `400 12px ${fontStack}`;
+      descLines.forEach((line, idx) => {
+        ctx.fillText(line, leftX + 14, descStartY + idx * 18);
+      });
+
+      y += diagBoxH + 10;
+
+      // 4) 권장 복약 지도 박스
+      ctx.fillStyle = "#F8FAFC";
+      ctx.strokeStyle = "#E2E8F0";
+      drawRoundRect(ctx, leftX, y, contentW, dosageBoxH, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#1E293B";
+      ctx.font = `800 11px ${fontStack}`;
+      ctx.textAlign = "left";
+      ctx.fillText("✅ 권장 복약 지도 (용법 및 용량)", leftX + 12, y + 17);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = `400 11.5px ${fontStack}`;
+      dosageLines.forEach((line, idx) => {
+        ctx.fillText(line, leftX + 12, y + 36 + idx * 17);
+      });
+
+      y += dosageBoxH + 8;
+
+      // 5) 주의 및 금기 사항 박스
+      ctx.fillStyle = "#FFF8F8";
+      ctx.strokeStyle = "#FEE2E2";
+      drawRoundRect(ctx, leftX, y, contentW, warningBoxH, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#DC2626";
+      ctx.font = `800 11px ${fontStack}`;
+      ctx.textAlign = "left";
+      ctx.fillText("🚫 복약 중 주의 및 금기 사항", leftX + 12, y + 17);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = `400 11.5px ${fontStack}`;
+      warningLines.forEach((line, idx) => {
+        ctx.fillText(line, leftX + 12, y + 36 + idx * 17);
+      });
+
+      y += warningBoxH + 14;
+
+      // 6) 처방 솔루션 점선 안내 카드
+      ctx.save();
+      ctx.fillStyle = "#F7FAFF";
+      ctx.strokeStyle = "#93B4FF";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 4]);
+      drawRoundRect(ctx, leftX, y, contentW, 68, 14);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = "#3B66F5";
+      ctx.font = `800 10px ${fontStack}`;
+      ctx.textAlign = "left";
+      ctx.fillText("PRESCRIBED SOLUTION", leftX + 14, y + 17);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.strokeStyle = "#DCE6FF";
+      ctx.lineWidth = 1;
+      drawRoundRect(ctx, rightX - 62, y + 8, 48, 18, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#3B66F5";
+      ctx.font = `700 10px ${fontStack}`;
+      ctx.textAlign = "center";
+      ctx.fillText("처방완료", rightX - 38, y + 17.5);
+
+      ctx.fillStyle = "#FFFFFF";
+      drawRoundRect(ctx, leftX + 14, y + 29, 30, 30, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = `400 15px ${fontStack}`;
+      ctx.fillText("💊", leftX + 29, y + 45);
+
+      ctx.fillStyle = "#64748B";
+      ctx.font = `500 10.5px ${fontStack}`;
+      ctx.textAlign = "left";
+      ctx.fillText("증상 맞춤 추천 기능", leftX + 52, y + 36);
+
+      ctx.fillStyle = "#0F172A";
+      ctx.font = `800 13.5px ${fontStack}`;
+      ctx.fillText(data.solutionName, leftX + 52, y + 52);
+
+      y += 68 + 14;
+
+      // 7) 하단 조제약사 & 리얼 바코드 박스
+      ctx.strokeStyle = "#F1F5F9";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(leftX, y);
+      ctx.lineTo(rightX, y);
+      ctx.stroke();
+
+      y += 14;
+      ctx.fillStyle = "#64748B";
+      ctx.font = `500 11px ${fontStack}`;
+      ctx.textAlign = "left";
+      ctx.fillText("조제약사 : ", leftX, y);
+      const labelW = ctx.measureText("조제약사 : ").width;
+      ctx.fillStyle = "#1E293B";
+      ctx.font = `800 11px ${fontStack}`;
+      ctx.fillText("SNIPIT AI 약국", leftX + labelW, y);
+
+      ctx.fillStyle = "#3B66F5";
+      ctx.font = `700 11px ${fontStack}`;
+      ctx.textAlign = "right";
+      ctx.fillText("마케터 칼퇴 처방전", rightX, y);
+
+      y += 14;
+      ctx.fillStyle = "#F8FAFC";
+      ctx.strokeStyle = "#E2E8F0";
+      drawRoundRect(ctx, leftX, y, contentW, 56, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      // 바코드 막대 직접 그리기
+      const bars = [3, 1.5, 4, 2, 1.5, 3.5, 2, 1.5, 4, 2, 3, 1.5, 2.5, 4, 1.5, 3, 2, 1.5, 4, 2, 3.5, 1.5, 2.5, 3, 1.5, 4, 2, 3, 1.5, 3.5, 2, 2];
+      const gaps = [3, 3.5, 4, 3, 4.5, 3.5, 4, 3.5, 4, 3, 4, 3.5, 4.5, 4, 3.5, 4, 4, 3.5, 4, 3, 3.5, 3.5, 3.5, 4, 3.5, 4, 3, 4, 3.5, 3.5, 2, 0];
+      let bx = leftX + (contentW - 190) / 2;
+      ctx.fillStyle = "#1E293B";
+      for (let i = 0; i < bars.length; i++) {
+        ctx.fillRect(bx, y + 9, bars[i], 24);
+        bx += bars[i] + gaps[i];
+      }
+
+      ctx.fillStyle = "#475569";
+      ctx.font = `700 11.5px monospace`;
+      ctx.textAlign = "center";
+      ctx.fillText(data.rxNumber, leftX + contentW / 2, y + 44);
+
+      // 하단 톱니 절취선
+      const bottomY = curY + totalCardBodyH;
+      ctx.fillStyle = "#FFFFFF";
+      for (let tx = cardX; tx < cardX + cardW; tx += toothW) {
+        const w = Math.min(toothW, cardX + cardW - tx);
+        ctx.beginPath();
+        ctx.moveTo(tx, bottomY);
+        ctx.lineTo(tx + w / 2, bottomY + toothH);
+        ctx.lineTo(tx + w, bottomY);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      return canvas.toDataURL("image/png");
+    }
+
+    btnSaveImg.addEventListener("click", () => {
+      if (!currentResultData) return;
       btnSaveImg.disabled = true;
       btnSaveImg.innerHTML = `<span>⏳</span> 약봉투 생성 중...`;
 
-      try {
-        const canvas = await html2canvas(targetEl, {
-          scale: 2,
-          backgroundColor: "#F2F6FC",
-          useCORS: true,
-          onclone: (clonedDoc) => {
-            // 1. 십자가 아이콘 박스 수직 정렬 보정
-            const crossBox = clonedDoc.getElementById("rx-cross-box");
-            if (crossBox) {
-              crossBox.style.display = "block";
-              crossBox.style.textAlign = "center";
-              crossBox.style.lineHeight = "34px";
-              crossBox.style.paddingTop = "0px";
-            }
-            // 2. 조제확인 빨간 직인 수직 정렬 및 회전 보정
-            const stampBox = clonedDoc.getElementById("rx-stamp-box");
-            if (stampBox) {
-              stampBox.style.display = "inline-block";
-              stampBox.style.padding = "3px 7px 5px 7px";
-              stampBox.style.lineHeight = "1.1";
-              stampBox.style.transform = "rotate(-3deg)";
-            }
-            // 3. 피로도 PT 배지 & 최종 임상 진단명 배지 & 처방완료 배지 수직 보정
-            ["rx-pt-badge", "rx-diag-badge", "rx-done-badge"].forEach((id) => {
-              const badge = clonedDoc.getElementById(id);
-              if (badge) {
-                badge.style.display = "inline-block";
-                badge.style.paddingTop = "2px";
-                badge.style.paddingBottom = "5px";
-                badge.style.lineHeight = "1.2";
-                badge.style.verticalAlign = "middle";
-              }
-            });
-            // 4. 추천 솔루션 알약 아이콘 박스 정렬 보정
-            const pillBox = clonedDoc.getElementById("rx-pill-icon-box");
-            if (pillBox) {
-              pillBox.style.display = "block";
-              pillBox.style.textAlign = "center";
-              pillBox.style.lineHeight = "30px";
-            }
-          }
-        });
-        const dataUrl = canvas.toDataURL("image/png");
-        const isInIframe = window.self !== window.top;
+      setTimeout(() => {
+        try {
+          const dataUrl = renderPrescriptionCanvas(currentResultData);
+          const isInIframe = window.self !== window.top;
 
-        if (isInIframe) {
-          generatedImg.src = dataUrl;
-          fallbackModal.classList.remove("hidden");
-        } else {
-          const link = document.createElement("a");
-          link.download = `SNIPIT_조제약봉투_${patientName}.png`;
-          link.href = dataUrl;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          showToast("✅ 조제약 봉투 이미지가 기기에 저장되었습니다!");
+          if (isInIframe) {
+            generatedImg.src = dataUrl;
+            fallbackModal.classList.remove("hidden");
+          } else {
+            const link = document.createElement("a");
+            link.download = `SNIPIT_조제약봉투_${patientName}.png`;
+            link.href = dataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("✅ 조제약 봉투 이미지가 기기에 저장되었습니다!");
+          }
+        } catch (err) {
+          showToast("⚠️ 현재 브라우저에서는 화면 캡처를 이용해 주세요.");
+        } finally {
+          btnSaveImg.disabled = false;
+          btnSaveImg.innerHTML = `<span>📥</span> 이미지 저장`;
         }
-      } catch (err) {
-        showToast("⚠️ 현재 브라우저에서는 화면 캡처를 이용해 주세요.");
-      } finally {
-        btnSaveImg.disabled = false;
-        btnSaveImg.innerHTML = `<span>📥</span> 이미지 저장`;
-      }
+      }, 60);
     });
 
     btnCloseModal.addEventListener("click", () => {
