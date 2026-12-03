@@ -490,26 +490,26 @@
         isQ1: true,
         options: [
           {
-            label: "백지 앞 초기 아이디어 및<br />컨셉 기획 단계",
-            quote: "백지 앞 초기 아이디어 및 컨셉 기획 단계에서 병목 발생",
+            label: "컨셉 기획 단계",
+            quote: "컨셉 기획 단계에서 병목 발생",
             target: "idea",
             pt: 15
           },
           {
-            label: "끝없는 경쟁사 동향 파악과<br />레퍼런스 수집 단계",
-            quote: "끝없는 경쟁사 동향 파악과 레퍼런스 수집으로 과부하 상태",
+            label: "경쟁사 레퍼런스 수집 단계",
+            quote: "경쟁사 레퍼런스 수집 단계에서 과부하 상태",
             target: "overload",
             pt: 15
           },
           {
-            label: "기획안 컨펌 대기와<br />끝없는 수정 지옥 단계",
-            quote: "기획안 컨펌 대기와 피드백 수정 지옥에 갇힌 상태",
+            label: "컨펌 대기 및 수정 지옥 단계",
+            quote: "컨펌 대기 및 수정 지옥 단계에 갇힌 상태",
             target: "feedback",
             pt: 15
           },
           {
-            label: "클릭이 안 나오는 성과 개선과<br />전환율 방어 단계",
-            quote: "클릭이 안 나오는 광고 성과 개선과 전환율 방어에 시달림",
+            label: "성과 개선과 전환율 방어 단계",
+            quote: "성과 개선과 전환율 방어 단계에 시달림",
             target: "performance",
             pt: 15
           }
@@ -527,7 +527,7 @@
             pt: 15
           },
           {
-            label: "또 무슨 새로운 기획을 내놓아야<br />하나 벌써부터 막막하다",
+            label: "또 무슨 새로운 기획을 내놓아야 하나<br />벌써부터 막막하다",
             target: "idea",
             pt: 13
           },
@@ -994,6 +994,7 @@
       directBtn.href = res.featureUrl;
       directLabel.textContent = res.featureLabel;
     }
+
     // 처방전 이미지 저장 (순수 HTML5 Canvas로 직접 그려서 1px 오차 없이 완벽 렌더링)
     const btnShareFriend = document.getElementById("btn-share-friend");
     const toastMsg = document.getElementById("toast-msg");
@@ -1013,7 +1014,7 @@
     // 친구 공유하기 (클립보드 복사 + 모바일 공유 시트 지원)
     btnShareFriend.addEventListener("click", async () => {
       const shareUrl = "https://mlnhhii.github.io/snipit-rx/";
-      const shareText = `💊 [마케터 긴급 처방전 도착]\n\n환자명 : '${patientName}'\n진단명 : [${currentDiagnosisPlainTitle}]\n\n너는 무슨 병 걸렸는지 30초 만에 진단해 봐 👇\n👉 ${shareUrl}`;
+      const shareText = `💊 [마케터 긴급 처방전 도착]\n\n환자명 : '${patientName}'\n진단명 :\n[${currentDiagnosisPlainTitle}]\n\n너는 무슨 병 걸렸는지\n30초 만에 진단해 봐\n👉 ${shareUrl}`;
 
       try {
         const tempTextarea = document.createElement("textarea");
