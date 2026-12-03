@@ -982,10 +982,10 @@
         symptomText: `"${symptomText}"`,
         ptScore: `${displayPt} PT`,
         emoji: res.emoji,
-        title: res.title.replace(/<br\s*\/?>/gi, " "),
-        desc: res.desc.replace(/<br\s*\/?>/gi, " "),
-        dosage: res.dosage.replace(/<br\s*\/?>/gi, " "),
-        warning: res.warning.replace(/<br\s*\/?>/gi, " "),
+        title: res.title.replace(/<br\s*\/?>/gi, "\n"),
+        desc: res.desc.replace(/<br\s*\/?>/gi, "\n"),
+        dosage: res.dosage.replace(/<br\s*\/?>/gi, "\n"),
+        warning: res.warning.replace(/<br\s*\/?>/gi, "\n"),
         solutionName: res.solutionName
       };
 
@@ -1055,36 +1055,42 @@
       ctx.closePath();
     }
 
-    // 캔버스 텍스트 자동 줄바꿈 헬퍼 함수
+    // 캔버스 텍스트 자동 줄바꿈 헬퍼 함수 (명시적 \n 줄바꿈 및 온점 뒤 문장 분리 유지)
     function getWrappedLines(ctx, text, maxWidth) {
-      const words = text.split(" ");
+      const paragraphs = text.split("\n");
       const lines = [];
-      let currentLine = "";
 
-      for (let i = 0; i < words.length; i++) {
-        const word = words[i];
-        const testLine = currentLine ? currentLine + " " + word : word;
-        if (ctx.measureText(testLine).width <= maxWidth) {
-          currentLine = testLine;
-        } else {
-          if (currentLine) lines.push(currentLine);
-          if (ctx.measureText(word).width > maxWidth) {
-            let subWord = "";
-            for (const char of word) {
-              if (ctx.measureText(subWord + char).width > maxWidth) {
-                lines.push(subWord);
-                subWord = char;
-              } else {
-                subWord += char;
-              }
-            }
-            currentLine = subWord;
+      paragraphs.forEach((paragraph) => {
+        const words = paragraph.trim().split(" ");
+        let currentLine = "";
+
+        for (let i = 0; i < words.length; i++) {
+          const word = words[i];
+          if (!word) continue;
+          const testLine = currentLine ? currentLine + " " + word : word;
+          if (ctx.measureText(testLine).width <= maxWidth) {
+            currentLine = testLine;
           } else {
-            currentLine = word;
+            if (currentLine) lines.push(currentLine);
+            if (ctx.measureText(word).width > maxWidth) {
+              let subWord = "";
+              for (const char of word) {
+                if (ctx.measureText(subWord + char).width > maxWidth) {
+                  lines.push(subWord);
+                  subWord = char;
+                } else {
+                  subWord += char;
+                }
+              }
+              currentLine = subWord;
+            } else {
+              currentLine = word;
+            }
           }
         }
-      }
-      if (currentLine) lines.push(currentLine);
+        if (currentLine) lines.push(currentLine);
+      });
+
       return lines;
     }
 
